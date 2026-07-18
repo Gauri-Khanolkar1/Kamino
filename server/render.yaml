@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: kamino-api
+    env: python
+    rootDir: server
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: CTA_BUS_KEY
+        sync: false
+      - key: CTA_TRAIN_KEY
+        sync: false
